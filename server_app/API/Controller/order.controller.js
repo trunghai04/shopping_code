@@ -1,23 +1,28 @@
-
 const mailer = require('../../mailer')
 const crypto = require('crypto')
 
 const Order = require('../../Models/order')
 const Detail_Order = require('../../Models/detail_order')
 const Note = require('../../Models/note')
+const Product = require('../../Models/product')
 
 // Đặt hàng
 module.exports.post_order = async (req, res) => {
-
     const order = await Order.create(req.body)
-
     res.json(order)
-
 }
 
 module.exports.send_mail = async (req, res) => {
-
-    const carts = await Detail_Order.find({ id_order: req.body.id_order }).populate('id_product')
+    const details = await Detail_Order.findByOrderId(req.body.id_order)
+    
+    // Lấy thông tin product cho mỗi detail
+    const carts = await Promise.all(details.map(async (detail) => {
+        const product = await Product.findById(detail.id_product);
+        return {
+            ...detail,
+            id_product: product
+        };
+    }));
 
     //B3: Bắt đầu gửi Mail xác nhận đơn hàng
     const htmlHead = '<table style="width:50%">' +
@@ -26,14 +31,17 @@ module.exports.send_mail = async (req, res) => {
     let htmlContent = ""
 
     for (let i = 0; i < carts.length; i++) {
-        htmlContent += '<tr>' +
-            '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + carts[i].id_product.name_product + '</td>' +
-            '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;"><img src="' + carts[i].id_product.image + '" width="80" height="80"></td>' +
-            '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + carts[i].id_product.price_product + '$</td>' +
-            '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + carts[i].count + '</td>' +
-            '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + carts[i].size + '</td>' +
-            '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + (parseInt(carts[i].id_product.price_product) * parseInt(carts[i].count)) + '$</td>' +
-            '<tr>'
+        const product = carts[i].id_product;
+        if (product) {
+            htmlContent += '<tr>' +
+                '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + product.name_product + '</td>' +
+                '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;"><img src="' + product.image + '" width="80" height="80"></td>' +
+                '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + product.price_product + '$</td>' +
+                '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + carts[i].count + '</td>' +
+                '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + carts[i].size + '</td>' +
+                '<td style="border: 1px solid black; font-size: 1.2rem; text-align: center;">' + (parseFloat(product.price_product) * parseInt(carts[i].count)) + '$</td>' +
+                '<tr>'
+        }
     }
 
     const htmlResult = '<h1>Xin Chào ' + req.body.fullname + '</h1>' + '<h3>Phone: ' + req.body.phone + '</h3>' + '<h3>Address:' + req.body.address + '</h3>' +
@@ -43,31 +51,24 @@ module.exports.send_mail = async (req, res) => {
     await mailer.sendMail(req.body.email, 'Hóa Đơn Đặt Hàng', htmlResult)
 
     res.send("Gui Email Thanh Cong")
-
 }
 
 module.exports.get_order = async (req, res) => {
-
     const id_user = req.params.id
-
-    const order = await Order.find({ id_user }).populate(['id_user', 'id_note'])
-
-    res.json(order)
-
+    const orders = await Order.findByUser(id_user)
+    const ordersWithDetails = await Promise.all(orders.map(async (order) => {
+        return await Order.findByIdWithDetails(order.id);
+    }));
+    res.json(ordersWithDetails)
 }
 
 module.exports.get_detail = async (req, res) => {
-
     const id_order = req.params.id
-
-    const order = await Order.findOne({ _id: id_order }).populate(['id_user', 'id_note', 'id_payment'])
-
+    const order = await Order.findByIdWithDetails(id_order)
     res.json(order)
-
 }
 
 module.exports.post_momo = async (req, res) => {
-
     const serectkey = "uLb683H8g9dWuiyipZbLHgO6zjSDlVm5"
     const accessKey = req.body.accessKey
     const amount = req.body.amount
@@ -99,97 +100,4 @@ module.exports.post_momo = async (req, res) => {
     } else {
         res.send("Thanh toán thất bại")
     }
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// module.exports.post_paypal = async (req, res) => {
-
-//     var create_payment_json = {
-//         "intent": "authorize",
-//         "payer": {
-//             "payment_method": "paypal"
-//         },
-//         "redirect_urls": {
-//             "return_url": "http://localhost:3000/success",
-//             "cancel_url": "http://localhost:3000/fail"
-//         },
-//         "transactions": [{
-//             "item_list": {
-//                 "items": [{
-//                     "name": "item", // Tên sản phẩm
-//                     "sku": "item", // mã sản phẩm
-//                     "price": "1.00", // giá tiền
-//                     "currency": "USD",
-//                     "quantity": 1 // số lượng
-//                 }]
-//             },
-//             "amount": {
-//                 "currency": "USD",
-//                 "total": "1.00" // tổng số tiền phụ thuộc vào mình code
-//             },
-//             "description": "This is the payment description."
-//         }]
-//     };
-
-//     paypal.payment.create(create_payment_json, function (error, payment) {
-//         if (error) {
-//             console.log(error.response);
-//             throw error;
-//         } else {
-//             for (var index = 0; index < payment.links.length; index++) {
-//             //Redirect user to this endpoint for redirect url
-//                 if (payment.links[index].rel === 'approval_url') {
-//                     console.log(payment.links[index].href);
-//                 }
-//             }
-//             console.log(payment);
-//         }
-//     });
-
-//     res.send("Thanh Cong")
-
-// }

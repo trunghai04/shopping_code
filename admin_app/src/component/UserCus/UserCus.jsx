@@ -8,7 +8,7 @@ import Search from '../Shared/Search'
 
 function UserCus(props) {
     const [filter, setFilter] = useState({
-        permission: '6087dcb5f269113b3460fce4',
+        permission: '2', // ID của permission "Khách hàng" trong MySQL
         page: '1',
         limit: '4',
         search: '',
@@ -47,7 +47,7 @@ function UserCus(props) {
     }
 
     const handleDelete = async (value) => {
-        const query = '?' + queryString.stringify({ id: value._id })
+        const query = '?' + queryString.stringify({ id: value.id || value._id })
 
         const response = await userAPI.delete(query)
 
@@ -89,13 +89,13 @@ function UserCus(props) {
                                             {
                                                 users && users.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td>{value._id}</td>
+                                                        <td>{value.id || value._id}</td>
                                                         <td>{value.fullname}</td>
                                                         <td>{value.email}</td>
-                                                        <td>{value.id_permission.permission}</td>
+                                                        <td>{value.id_permission?.permission || value.permission || 'N/A'}</td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"user/update/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"customer/update/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
 
                                                                 <button type="button" style={{ cursor: 'pointer', color: 'white' }} onClick={() => handleDelete(value)} className="btn btn-danger" >Delete</button>
                                                             </div>

@@ -66,7 +66,7 @@ function UpdateSale(props) {
                     <div className="col-12">
                         <div className="card">
                             <div className="card-body">
-                                <h4 className="card-title">Update Product</h4>
+                                <h4 className="card-title">Cập Nhật Khuyến Mãi</h4>
                                 {
                                     showMessage === "Bạn đã cập nhật thành công" ?
                                         (
@@ -120,13 +120,13 @@ function UpdateSale(props) {
                                         <select className="form-control" value={selectProduct} onChange={(e) => setSelectProduct(e.target.value)}>
                                             {
                                                 product && product.map(value => (
-                                                    <option value={value._id} key={value._id}>{value.name_product}</option>
+                                                    <option value={value.id || value._id} key={value.id || value._id}>{value.name_product}</option>
                                                 ))
                                             }
                                         </select>
                                     </div>
 
-                                    <button type="submit" className="btn btn-primary">Update Sale</button>
+                                    <button type="submit" className="btn btn-primary">Cập Nhật Khuyến Mãi</button>
                                 </form>
                             </div>
                         </div>

@@ -28,17 +28,13 @@ const UserAdmin = require('./API/Router/admin/user.router')
 const Order = require('./API/Router/admin/order.router')
 const Coupon = require('./API/Router/admin/coupon.router')
 const Sale = require('./API/Router/admin/sale.router')
+const Dashboard = require('./API/Router/admin/dashboard.router')
 
-const mongoose = require("mongoose");
-mongoose.connect("mongodb+srv://minhhieu:ZPCKa1ZMZfiAOe7w@cluster0.hrvuv.mongodb.net/Clothes?retryWrites=true&w=majority", {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(() => {
-  console.log('Connected to database ')
-})
-  .catch((err) => {
-    console.error(`Error connecting to the database. \n${err}`);
-  });
+// Kết nối database MySQL
+const { connectDB } = require('./database');
+(async () => {
+  await connectDB();
+})();
 
 
 app.use('/', express.static('public'))
@@ -72,6 +68,7 @@ app.use('/api/admin/User', UserAdmin)
 app.use('/api/admin/Order', Order)
 app.use('/api/admin/Coupon', Coupon)
 app.use('/api/admin/Sale', Sale)
+app.use('/api/admin/Dashboard', Dashboard)
 
 
 io.on("connection", (socket) => {

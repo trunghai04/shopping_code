@@ -73,13 +73,13 @@ function DetailCategory(props) {
                                             {
                                                 products && products.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td className="name">{value._id}</td>
+                                                        <td className="name">{value.id || value._id}</td>
                                                         <td className="name">{value.name_product}</td>
                                                         <td>{value.price_product}</td>
                                                         <td><img src={value.image} alt="" style={{ width: '70px' }} /></td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"/product/update/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"/product/update/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
                                                             </div>
                                                         </td>
                                                     </tr>

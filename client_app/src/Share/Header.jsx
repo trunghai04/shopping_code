@@ -4,6 +4,7 @@ import { Link, Redirect } from 'react-router-dom';
 import Cart from '../API/CartAPI';
 import User from '../API/User';
 import logo from '../Image/1.jpg'
+import avatarDefault from '../Image/avt.jpg'
 import { addUser, deleteCart } from '../Redux/Action/ActionCart';
 import { changeCount } from '../Redux/Action/ActionCount';
 import { addSession, deleteSession } from '../Redux/Action/ActionSession';
@@ -97,6 +98,9 @@ function Header(props) {
         dispatch(action)
 
         sessionStorage.clear()
+        
+        // Redirect về trang chủ sau khi đăng xuất
+        window.location.href = '/'
 
     }
 
@@ -236,37 +240,106 @@ function Header(props) {
                 <div className="container">
                     <div className="row">
                         <div className="col-lg-3 col-md-4">
-                            <li><span>Telephone Enquiry:</span><a href="#">(+123) 123 321 345</a></li>
+                            <li><span>Hotline:</span><a href="#">(+123) 123 321 345</a></li>
                         </div>
                         <div className="col-lg-9 col-md-8">
-                            <ul className="d-flex justify-content-end" >
+                            <ul className="d-flex justify-content-end align-items-center" >
                                 <li>
-                                    <div className="ht-setting-trigger">
+                                    <div className="ht-setting-trigger d-flex align-items-center" style={{ cursor: 'pointer' }}>
                                         {
                                             active_user ? (
+                                                <div 
+                                                    className="d-flex align-items-center"
+                                                    data-toggle="collapse"
+                                                    data-target="#collapseExample"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapseExample"
+                                                >
+                                                    <img 
+                                                        src={avatarDefault} 
+                                                        alt="Avatar" 
+                                                        style={{ 
+                                                            width: '35px', 
+                                                            height: '35px', 
+                                                            borderRadius: '50%', 
+                                                            marginRight: '8px',
+                                                            objectFit: 'cover',
+                                                            border: '2px solid #fed700'
+                                                        }} 
+                                                    />
+                                                    <span style={{ fontWeight: '500' }}>{user.fullname || 'User'}</span>
+                                                    <i className="fa fa-chevron-down ml-2" style={{ fontSize: '12px' }}></i>
+                                                </div>
+                                            ) : (
                                                 <span
                                                     data-toggle="collapse"
                                                     data-target="#collapseExample"
                                                     aria-expanded="false"
-                                                    aria-controls="collapseExample">{user.fullname}</span>) : (
-                                                <span
-                                                    data-toggle="collapse"
-                                                    data-target="#collapseExample"
-                                                    aria-expanded="false"
-                                                    aria-controls="collapseExample">Setting</span>
+                                                    aria-controls="collapseExample"
+                                                    style={{ cursor: 'pointer' }}
+                                                >
+                                                    <i className="fa fa-user-circle mr-2" style={{ fontSize: '20px' }}></i>
+                                                    Cài Đặt
+                                                </span>
                                             )
                                         }
                                     </div>
                                     <div className="ul_setting">
                                         {active_user ? (
-                                            <ul className="setting_ul collapse" id="collapseExample">
-                                                <li className="li_setting"><Link to={`/profile/${sessionStorage.getItem("id_user")}`}>Profile</Link></li>
-                                                <li className="li_setting"><Link to="/history">Order Status</Link></li>
-                                                <li className="li_setting"><a onClick={handler_logout} href="#">Log Out</a></li>
+                                            <ul className="setting_ul collapse" id="collapseExample" style={{ 
+                                                position: 'absolute', 
+                                                right: '0', 
+                                                top: '100%', 
+                                                background: '#fff', 
+                                                boxShadow: '0 2px 10px rgba(0,0,0,0.1)', 
+                                                borderRadius: '5px',
+                                                padding: '10px 0',
+                                                minWidth: '200px',
+                                                zIndex: 1000,
+                                                marginTop: '10px'
+                                            }}>
+                                                <li className="li_setting" style={{ padding: '8px 20px' }}>
+                                                    <Link to={`/profile/${sessionStorage.getItem("id_user")}`} style={{ color: '#333', textDecoration: 'none' }}>
+                                                        <i className="fa fa-user mr-2"></i>Hồ Sơ
+                                                    </Link>
+                                                </li>
+                                                <li className="li_setting" style={{ padding: '8px 20px' }}>
+                                                    <Link to="/history" style={{ color: '#333', textDecoration: 'none' }}>
+                                                        <i className="fa fa-shopping-bag mr-2"></i>Trạng Thái Đơn Hàng
+                                                    </Link>
+                                                </li>
+                                                <li style={{ borderTop: '1px solid #eee', marginTop: '5px', paddingTop: '5px' }}></li>
+                                                <li className="li_setting" style={{ padding: '8px 20px' }}>
+                                                    <a 
+                                                        onClick={(e) => {
+                                                            e.preventDefault();
+                                                            handler_logout();
+                                                        }} 
+                                                        href="#" 
+                                                        style={{ color: '#dc3545', textDecoration: 'none', display: 'block' }}
+                                                    >
+                                                        <i className="fa fa-sign-out mr-2"></i>Đăng Xuất
+                                                    </a>
+                                                </li>
                                             </ul>
                                         ) : (
-                                            <ul className="setting_ul collapse" id="collapseExample">
-                                                <li className="li_setting"><Link to="/signin">Sign In</Link></li>
+                                            <ul className="setting_ul collapse" id="collapseExample" style={{ 
+                                                position: 'absolute', 
+                                                right: '0', 
+                                                top: '100%', 
+                                                background: '#fff', 
+                                                boxShadow: '0 2px 10px rgba(0,0,0,0.1)', 
+                                                borderRadius: '5px',
+                                                padding: '10px 0',
+                                                minWidth: '150px',
+                                                zIndex: 1000,
+                                                marginTop: '10px'
+                                            }}>
+                                                <li className="li_setting" style={{ padding: '8px 20px' }}>
+                                                    <Link to="/signin" style={{ color: '#333', textDecoration: 'none' }}>
+                                                        <i className="fa fa-sign-in mr-2"></i>Đăng Nhập
+                                                    </Link>
+                                                </li>
                                             </ul>
                                         )}
 
@@ -289,7 +362,7 @@ function Header(props) {
                         </div>
                         <div className="col-lg-9 pl-0 ml-sm-15 ml-xs-15 d-flex justify-content-between">
                             <form action="/search" className="hm-searchbox" onSubmit={handler_search}>
-                                <input type="text" placeholder="Enter your search key ..." value={keyword_search} onChange={(e) => set_keyword_search(e.target.value)} />
+                                <input type="text" placeholder="Nhập từ khóa tìm kiếm ..." value={keyword_search} onChange={(e) => set_keyword_search(e.target.value)} />
                                 <button className="li-btn" type="submit"><i className="fa fa-search"></i></button>
                                 {
                                     keyword_search && <div className="show_search_product">
@@ -344,10 +417,10 @@ function Header(props) {
                                                         ))
                                                     }
                                                 </ul>
-                                                <p className="minicart-total">SUBTOTAL: <span>{new Intl.NumberFormat('vi-VN',{style: 'decimal',decimal: 'VND'}).format(total_price)+ ' VNĐ'}</span></p>
+                                                <p className="minicart-total">TỔNG TIỀN: <span>{new Intl.NumberFormat('vi-VN',{style: 'decimal',decimal: 'VND'}).format(total_price)+ ' VNĐ'}</span></p>
                                                 <div className="minicart-button">
                                                     <Link to="/cart" className="li-button li-button-fullwidth li-button-dark">
-                                                        <span>View Full Cart</span>
+                                                        <span>Xem Giỏ Hàng</span>
                                                     </Link>
                                                 </div>
                                             </div>
@@ -366,10 +439,10 @@ function Header(props) {
                                     <nav>
                                         <ul>
 
-                                            <li className="dropdown-holder"><Link to="/">Home</Link></li>
-                                            <li className="megamenu-holder"><Link to="/shop/all">Menu</Link>
+                                            <li className="dropdown-holder"><Link to="/">Trang Chủ</Link></li>
+                                            <li className="megamenu-holder"><Link to="/shop/all">Danh Mục</Link>
                                                 <ul class="megamenu hb-megamenu">
-                                                    <li><Link to="/shop/all">Male</Link>
+                                                    <li><Link to="/shop/all">Nam</Link>
                                                         <ul>
                                                             {
                                                                 male && male.map(value => (
@@ -380,7 +453,7 @@ function Header(props) {
                                                             }
                                                         </ul>
                                                     </li>
-                                                    <li><Link to="/shop">Female</Link>
+                                                    <li><Link to="/shop">Nữ</Link>
                                                         <ul>
                                                             {
                                                                 female && female.map(value => (
@@ -393,8 +466,8 @@ function Header(props) {
                                                     </li>
                                                 </ul>
                                             </li>
-                                            <li><Link to="/event">Event</Link></li>
-                                            <li><Link to="/contact">Contact</Link></li>
+                                            <li><Link to="/event">Sự Kiện</Link></li>
+                                            <li><Link to="/contact">Liên Hệ</Link></li>
                                         </ul>
 
                                     </nav>

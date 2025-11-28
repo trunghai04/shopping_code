@@ -42,7 +42,7 @@ function Delivery(props) {
 
 
     const handleConfirm = async (value) => {
-        const query = '?' + queryString.stringify({ id: value._id })
+        const query = '?' + queryString.stringify({ id: value.id || value._id })
 
         const response = await orderAPI.delivery(query)
 
@@ -55,7 +55,7 @@ function Delivery(props) {
     }
 
     const handleCancel = async (value) => {
-        const query = '?' + queryString.stringify({ id: value._id })
+        const query = '?' + queryString.stringify({ id: value.id || value._id })
 
         const response = await orderAPI.cancelOrder(query)
 
@@ -100,7 +100,7 @@ function Delivery(props) {
                                                     <tr key={index}>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"/order/detail/" + value._id} className="btn btn-info mr-1">Detail</Link>
+                                                                <Link to={"/order/detail/" + (value.id || value._id)} className="btn btn-info mr-1">Detail</Link>
 
 
                                                                 <button type="button" style={{ cursor: 'pointer', color: 'white' }} onClick={() => handleConfirm(value)} className="btn btn-success mr-1" >Xác nhận</button>
@@ -110,7 +110,7 @@ function Delivery(props) {
                                                                 }  
                                                             </div>
                                                         </td>
-                                                        <td className="name">{value._id}</td>
+                                                        <td className="name">{value.id || value._id}</td>
                                                         <td className="name">{value.id_note.fullname}</td>
                                                         <td className="name">{value.id_user.email}</td>
                                                         <td className="name">{value.id_note.phone}</td>

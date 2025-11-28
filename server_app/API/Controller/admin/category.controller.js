@@ -6,24 +6,23 @@ module.exports.index = async (req, res) => {
     const keyWordSearch = req.query.search;
 
     const perPage = parseInt(req.query.limit) || 8;
-    const totalPage = Math.ceil(await Category.countDocuments() / perPage);
+    const countResult = await Category.count();
+    const totalPage = Math.ceil(countResult / perPage);
 
     let start = (page - 1) * perPage;
     let end = page * perPage;
 
-    const categories = await Category.find();
-
+    const categories = await Category.findAll();
 
     if (!keyWordSearch) {
         res.json({
             categories: categories.slice(start, end),
             totalPage: totalPage
         })
-
     } else {
         var newData = categories.filter(value => {
-            return value.category.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.id.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
+            return value.category && value.category.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.id.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
         })
 
         res.json({
@@ -34,38 +33,26 @@ module.exports.index = async (req, res) => {
 }
 
 module.exports.create = async (req, res) => {
-    const category = await Category.find();
+    const categories = await Category.findAll();
 
-    const categoryFilter = category.filter((c) => {
-        return c.category.toUpperCase() === req.query.name.toUpperCase().trim()
+    const categoryFilter = categories.filter((c) => {
+        return c.category && c.category.toUpperCase() === req.query.name.toUpperCase().trim()
     });
 
     if (categoryFilter.length > 0) {
         res.json({ msg: 'Loại đã tồn tại' })
     } else {
-        var newcategory = new Category()
-        req.query.name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
-        newcategory.category = req.query.name
-
-        newcategory.save();
+        const name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
+        await Category.create({ category: name });
         res.json({ msg: "Bạn đã thêm thành công" })
     }
 }
 
 module.exports.delete = async (req, res) => {
-    console.log(req.query)
     const id = req.query.id;
-
-    await Category.deleteOne({ _id: id }, (err) => {
-        if (err) {
-            res.json({ msg: err })
-            return;
-        }
-        res.json({ msg: "Thanh Cong" })
-    })
-
+    await Category.delete(id);
+    res.json({ msg: "Thanh Cong" })
 }
-
 
 module.exports.detailProduct = async (req, res) => {
     let page = parseInt(req.query.page) || 1;
@@ -73,28 +60,33 @@ module.exports.detailProduct = async (req, res) => {
 
     const perPage = parseInt(req.query.limit) || 8;
 
-
     let start = (page - 1) * perPage;
     let end = page * perPage;
 
-    const category = await Category.findOne({ category: req.params.id });
+    const category = await Category.findByCategoryName(req.params.id);
 
+    if (!category) {
+        res.json({ products: [], totalPage: 0 });
+        return;
+    }
 
-    let products = await Product.find({ id_category: category._id }).populate('id_category');
-    const totalPage = Math.ceil(products.length / perPage);
+    let products = await Product.findByCategory(category.id);
+    const productsWithCategory = await Promise.all(products.map(async (p) => {
+        return await Product.findByIdWithCategory(p.id);
+    }));
+
+    const totalPage = Math.ceil(productsWithCategory.length / perPage);
 
     if (!keyWordSearch) {
         res.json({
-            products: products.slice(start, end),
+            products: productsWithCategory.slice(start, end),
             totalPage: totalPage
         })
-
     } else {
-        var newData = products.filter(value => {
-            return value.name_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.price_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.id.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
-            // value.id_category.category.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
+        var newData = productsWithCategory.filter(value => {
+            return value.name_product && value.name_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.price_product && value.price_product.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.id.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
         })
 
         res.json({
@@ -105,25 +97,22 @@ module.exports.detailProduct = async (req, res) => {
 }
 
 module.exports.update = async (req, res) => {
-    const category = await Category.find();
+    const categories = await Category.findAll();
 
-    const categoryFilter = category.filter((c) => {
-        return c.category.toUpperCase() === req.query.name.toUpperCase().trim() && c.id !== req.query.id
+    const categoryFilter = categories.filter((c) => {
+        return c.category && c.category.toUpperCase() === req.query.name.toUpperCase().trim() && c.id != req.query.id
     });
 
     if (categoryFilter.length > 0) {
         res.json({ msg: 'Loại đã tồn tại' })
     } else {
-        req.query.name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
-        await Category.updateOne({ _id: req.query.id }, { category: req.query.name }, function (err, res) {
-            if (err) return res.json({ msg: err });
-        });
+        const name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
+        await Category.update(req.query.id, { category: name });
         res.json({ msg: "Bạn đã update thành công" })
     }
 }
 
 module.exports.detail = async (req, res) => {
-    const category = await Category.findOne({ _id: req.params.id });
-
+    const category = await Category.findById(req.params.id);
     res.json(category)
 }

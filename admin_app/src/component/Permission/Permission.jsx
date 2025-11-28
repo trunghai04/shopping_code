@@ -45,7 +45,7 @@ function Permission(props) {
     }
 
     const handleDelete = async (value) => {
-        const query = '?' + queryString.stringify({ id: value._id })
+        const query = '?' + queryString.stringify({ id: value.id || value._id })
 
         const response = await permissionAPI.delete(query)
 
@@ -84,11 +84,11 @@ function Permission(props) {
                                             {
                                                 permission && permission.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td className="name">{value._id}</td>
+                                                        <td className="name">{value.id || value._id}</td>
                                                         <td className="name">{value.permission}</td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"/permission/update/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"/permission/update/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
 
                                                                 <button type="button" onClick={() => handleDelete(value)} style={{ cursor: 'pointer', color: 'white' }} className="btn btn-danger" >Delete</button>
                                                             </div>

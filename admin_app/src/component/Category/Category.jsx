@@ -46,7 +46,7 @@ function Category(props) {
     }
 
     const handleDelete = async (value) => {
-        const query = '?' + queryString.stringify({ id: value._id })
+        const query = '?' + queryString.stringify({ id: value.id || value._id })
 
         const response = await categoryAPI.delete(query)
 
@@ -88,12 +88,12 @@ function Category(props) {
                                             {
                                                 category && category.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td className="name">{value._id}</td>
+                                                        <td className="name">{value.id || value._id}</td>
                                                         <td className="name">{value.category}</td>
                                                         <td>
                                                             <div className="d-flex">
                                                                 <Link to={"/category/" + value.category} className="btn btn-info mr-1">Detail</Link>
-                                                                <Link to={"/category/update/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"/category/update/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
                                                                 {/* <Link to={"/producer/" + value.category} className="btn btn-info mr-1">Detail</Link>
                                                                 <Link to={"/producer/update/" + value._id} className="btn btn-success mr-1">Update</Link> */}
 

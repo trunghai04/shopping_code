@@ -12,8 +12,8 @@ function Contact(props) {
                 <div className="container">
                     <div className="breadcrumb-content">
                         <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li className="active">Contact</li>
+                            <li><a href="index.html">Trang Chủ</a></li>
+                            <li className="active">Liên Hệ</li>
                         </ul>
                     </div>
                 </div>
@@ -26,18 +26,18 @@ function Contact(props) {
                     <div className="row">
                         <div className="col-lg-5 offset-lg-1 col-md-12 order-1 order-lg-2">
                             <div className="contact-page-side-content">
-                                <h3 className="contact-page-title">Contact Us</h3>
+                                <h3 className="contact-page-title">Liên Hệ Với Chúng Tôi</h3>
                                 <p className="contact-page-message mb-25">
-                                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quidem sapiente ab cum accusantium, incidunt nihil fugit similique? Reiciendis ex dignissimos libero iusto quos, consequuntur nobis tenetur a minima! Voluptatum, ab?
+                                    Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn. Hãy liên hệ với chúng tôi nếu bạn có bất kỳ câu hỏi hoặc yêu cầu nào.
                                 </p>
                                 <div className="single-contact-block">
-                                    <h4><i className="fa fa-fax"></i> Address</h4>
+                                    <h4><i className="fa fa-fax"></i> Địa Chỉ</h4>
                                     <p>155 Sư Vạn Hạnh, Phường 12, Quận 10, Thành phố Hồ Chí Minh</p>
                                 </div>
                                 <div className="single-contact-block">
-                                    <h4><i className="fa fa-phone"></i> Phone</h4>
-                                    <p>Mobile: 0763557366</p>
-                                    <p>Hotline: 1900100 Biết</p>
+                                    <h4><i className="fa fa-phone"></i> Điện Thoại</h4>
+                                    <p>Di động: 0763557366</p>
+                                    <p>Hotline: 1900100</p>
                                 </div>
                                 <div className="single-contact-block last-child">
                                     <h4><i className="fa fa-envelope-o"></i> Email</h4>
@@ -48,27 +48,27 @@ function Contact(props) {
                         </div>
                         <div className="col-lg-6 col-md-12 order-2 order-lg-1">
                             <div className="contact-form-content pt-sm-55 pt-xs-55">
-                                <h3 className="contact-page-title">Tell Us Your Message</h3>
+                                <h3 className="contact-page-title">Gửi Tin Nhắn Cho Chúng Tôi</h3>
                                 <div className="contact-form">
                                     <form id="contact-form" action="http://demo.hasthemes.com/limupa-v3/limupa/mail.php" method="post">
                                         <div className="form-group">
-                                            <label>Your Name <span className="required">*</span></label>
+                                            <label>Tên Của Bạn <span className="required">*</span></label>
                                             <input type="text" name="customerName" id="customername" required />
                                         </div>
                                         <div className="form-group">
-                                            <label>Your Email <span className="required">*</span></label>
+                                            <label>Email Của Bạn <span className="required">*</span></label>
                                             <input type="email" name="customerEmail" id="customerEmail" required />
                                         </div>
                                         <div className="form-group">
-                                            <label>Subject</label>
+                                            <label>Chủ Đề</label>
                                             <input type="text" name="contactSubject" id="contactSubject" />
                                         </div>
                                         <div className="form-group mb-30">
-                                            <label>Your Message</label>
+                                            <label>Tin Nhắn Của Bạn</label>
                                             <textarea name="contactMessage" id="contactMessage" ></textarea>
                                         </div>
                                         <div className="form-group">
-                                            <input type="submit" value="Send" className="li-btn-3" name="submit" />
+                                            <input type="submit" value="Gửi" className="li-btn-3" name="submit" />
                                         </div>
                                     </form>
                                 </div>

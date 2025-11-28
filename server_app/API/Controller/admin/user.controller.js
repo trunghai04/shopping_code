@@ -7,28 +7,28 @@ module.exports.index = async (req, res) => {
     const keyWordSearch = req.query.search;
 
     const perPage = parseInt(req.query.limit) || 8;
-    const totalPage = Math.ceil(await User.countDocuments() / perPage);
+    const countResult = await User.count();
+    const totalPage = Math.ceil(countResult / perPage);
 
     let start = (page - 1) * perPage;
     let end = page * perPage;
     let users;
+    
     if (req.query.permission) {
-        users = await User.find({ id_permission: req.query.permission }).populate('id_permission')
+        users = await User.findAllWithPermission({ id_permission: req.query.permission })
     } else {
-        users = await User.find({}).populate('id_permission')
+        users = await User.findAllWithPermission()
     }
-
 
     if (!keyWordSearch) {
         res.json({
             users: users.slice(start, end),
             totalPage: totalPage
         })
-
     } else {
         var newData = users.filter(value => {
-            return value.fullname.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.id.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
+            return value.fullname && value.fullname.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.id.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
         })
 
         res.json({
@@ -39,96 +39,118 @@ module.exports.index = async (req, res) => {
 }
 
 module.exports.create = async (req, res) => {
-    const user = await User.find();
+    const users = await User.findAll();
 
-    const userFilter = user.filter((c) => {
+    const userFilter = users.filter((c) => {
         return c.email === req.query.email.trim() || c.username === req.query.username.trim()
     });
 
     if (userFilter.length > 0) {
         res.json({ msg: 'Email hoặc username đã tồn tại' })
     } else {
-        var newUser = new User()
         const salt = await bcrypt.genSalt();
-        req.query.password = await bcrypt.hash(req.query.password, salt);
-        req.query.name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
-        newUser.fullname = req.query.name
-        newUser.username = req.query.username
-        newUser.password = req.query.password
-        if (req.query.permission) {
-            newUser.id_permission = "6087dcb5f269113b3460fce4"
-        } else newUser.id_permission = req.query.permission
-        newUser.email = req.query.email
+        const hashedPassword = await bcrypt.hash(req.query.password, salt);
+        const name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
+        
+        const newUser = {
+            fullname: name,
+            username: req.query.username,
+            password: hashedPassword,
+            id_permission: req.query.permission || null,
+            email: req.query.email
+        }
 
-        newUser.save();
+        await User.create(newUser);
         res.json({ msg: "Bạn đã thêm thành công" })
     }
 }
 
 module.exports.delete = async (req, res) => {
     const id = req.query.id;
-
-    await User.deleteOne({ _id: id }, (err) => {
-        if (err) {
-            res.json({ msg: err })
-            return;
-        }
-        res.json({ msg: "Thanh Cong" })
-    })
-
+    await User.delete(id);
+    res.json({ msg: "Thanh Cong" })
 }
 
 module.exports.details = async (req, res) => {
-    const user = await User.findOne({ _id: req.params.id });
-
+    const user = await User.findById(req.params.id);
     res.json(user)
 }
 
 module.exports.update = async (req, res) => {
-    const user = await User.findOne({ _id: req.query.id });
+    const user = await User.findById(req.query.id);
+    
     if (req.query.email && req.query.email !== user.email) {
         req.query.email = user.email
     }
     if (req.query.username && req.query.username !== user.username) {
         req.query.username = user.username
     }
-    if (!req.query.password) {
-        req.query.password = user.password;
-    } else {
+    
+    let password = user.password;
+    if (req.query.password) {
         const salt = await bcrypt.genSalt();
-        req.query.password = await bcrypt.hash(req.query.password, salt);
+        password = await bcrypt.hash(req.query.password, salt);
     }
 
-    req.query.name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
-    await User.updateOne({ _id: req.query.id }, {
-        fullname: req.query.name,
-        password: req.query.password,
+    const name = req.query.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
+    
+    const updateData = {
+        fullname: name,
+        password: password,
         id_permission: req.query.permission
-    }, function (err, res) {
-        if (err) return res.json({ msg: err });
-    });
+    }
+    
+    await User.update(req.query.id, updateData);
     res.json({ msg: "Bạn đã update thành công" })
 }
 
 module.exports.login = async (req, res) => {
+    try {
+        const email = req.body.email
+        const password = req.body.password
 
-    const email = req.body.email
-    const password = req.body.password
+        console.log('Admin login attempt:', email);
 
-    const body = [{ username: email }, { email: email }]
-
-    const user = await User.findOne({ $or: body }).populate('id_permission')
-
-    if (user === null) {
-        res.json({ msg: "Không Tìm Thấy User" })
-    }
-    else {
-        const auth = await bcrypt.compare(password, user.password)
-        if (auth) {
-            var token = jwt.sign(user._id.toJSON(), 'gfdgfd');
-            res.json({ msg: "Đăng nhập thành công", user: user, jwt: token })
+        const user = await User.findByUsernameOrEmail(email)
+        
+        if (!user) {
+            console.log('User not found:', email);
+            return res.json({ msg: "Không Tìm Thấy User" })
+        }
+        
+        console.log('User found:', user.username, 'ID:', user.id);
+        console.log('Password hash length:', user.password ? user.password.length : 0);
+        
+        const userWithPermission = await User.findByIdWithPermission(user.id)
+        
+        if (!userWithPermission) {
+            console.log('User permission not found');
+            return res.json({ msg: "Không tìm thấy quyền của user" })
+        }
+        
+        console.log('User permission:', userWithPermission.id_permission?.permission);
+        
+        // Kiểm tra xem password đã hash chưa (bcrypt hash có độ dài ~60)
+        let auth = false;
+        if (user.password && user.password.length >= 50) {
+            // Password đã hash, dùng bcrypt.compare
+            auth = await bcrypt.compare(password, user.password)
         } else {
+            // Password chưa hash, so sánh trực tiếp (tạm thời để tương thích)
+            console.warn('⚠️  Password chưa được hash! Nên hash lại password cho user này.');
+            auth = (user.password === password)
+        }
+        
+        if (auth) {
+            var token = jwt.sign(user.id.toString(), 'gfdgfd');
+            console.log('✅ Login successful for:', user.username);
+            res.json({ msg: "Đăng nhập thành công", user: userWithPermission, jwt: token })
+        } else {
+            console.log('❌ Wrong password for:', user.username);
             res.json({ msg: "Sai mật khẩu" })
         }
+    } catch (error) {
+        console.error('Login error:', error);
+        res.status(500).json({ msg: "Lỗi server khi đăng nhập" })
     }
 }

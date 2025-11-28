@@ -98,7 +98,7 @@ function CreateUser(props) {
                     <div className="col-12">
                         <div className="card">
                             <div className="card-body">
-                                <h4 className="card-title">Create User</h4>
+                                <h4 className="card-title">Tạo Người Dùng</h4>
                                 {
                                     validationMsg.api === "Bạn đã thêm thành công" ?
                                         (
@@ -117,13 +117,13 @@ function CreateUser(props) {
 
                                 <form onSubmit={handleSubmit(handleCreate)}>
                                     <div className="form-group w-50">
-                                        <label htmlFor="name">Name:</label>
+                                        <label htmlFor="name">Họ và Tên:</label>
                                         <input type="text" className="form-control" id="name" name="name" value={name} onChange={(e) => setName(e.target.value)} required />
                                         <p className="form-text text-danger">{validationMsg.name}</p>
                                     </div>
 
                                     <div className="form-group w-50">
-                                        <label htmlFor="username">Username:</label>
+                                        <label htmlFor="username">Tên Đăng Nhập:</label>
                                         <input type="text" className="form-control" id="username" name="username" value={username} onChange={(e) => setUserName(e.target.value)} required />
                                         <p className="form-text text-danger">{validationMsg.username}</p>
                                     </div>
@@ -135,7 +135,7 @@ function CreateUser(props) {
                                     </div>
 
                                     <div className="form-group w-50">
-                                        <label htmlFor="password">Password:</label>
+                                        <label htmlFor="password">Mật Khẩu:</label>
                                         <input type="password" className="form-control" id="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
                                         <p className="form-text text-danger">{validationMsg.password}</p>
                                     </div>
@@ -146,7 +146,7 @@ function CreateUser(props) {
                                             <option>Chọn quyền</option>
                                             {
                                                 permission && permission.map((item, index) => (
-                                                    <option value={item._id} key={index} >{item.permission}</option>
+                                                    <option value={item.id || item._id} key={index} >{item.permission}</option>
                                                 ))
                                             }
                                         </select>

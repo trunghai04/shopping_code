@@ -28,9 +28,19 @@ function UpdateProduct(props) {
             console.log(rs)
             setName(rs.name_product)
             setPrice(rs.price_product)
-            setDescription(rs.describe)
+            setDescription(rs.description || rs.describe || '')
             // setNumber(rs.number)
-            setCategoryChoose(rs.id_category)
+            // Xử lý id_category: có thể là number hoặc object
+            if (rs.id_category) {
+                if (typeof rs.id_category === 'object' && rs.id_category.id) {
+                    setCategoryChoose(rs.id_category.id.toString())
+                } else {
+                    setCategoryChoose(rs.id_category.toString())
+                }
+            }
+            if (rs.gender) {
+                setGenderChoose(rs.gender)
+            }
             setImage(rs.image)
             setCategory(ct)
         }
@@ -120,9 +130,9 @@ function UpdateProduct(props) {
                     <div className="col-12">
                         <div className="card">
                             <div className="card-body">
-                                <h4 className="card-title">Update Product</h4>
+                                <h4 className="card-title">Cập Nhật Sản Phẩm</h4>
                                 {
-                                    validationMsg.api === "Bạn đã thêm thành công" ?
+                                    validationMsg.api === "Bạn đã update thành công" ?
                                         (
                                             <div className="alert alert-success alert-dismissible fade show" role="alert">
                                                 {validationMsg.api}
@@ -131,9 +141,9 @@ function UpdateProduct(props) {
                                                 </button>
                                             </div>
                                         ) :
-                                        (
+                                        validationMsg.api ? (
                                             <p className="form-text text-danger">{validationMsg.api}</p>
-                                        )
+                                        ) : null
                                 }
 
 
@@ -150,7 +160,15 @@ function UpdateProduct(props) {
                                     </div>
                                     <div className="form-group w-50">
                                         <label htmlFor="description">Mô tả</label>
-                                        <input type="text" className="form-control" id="description" name="description" value={description} onChange={(e) => setDescription(e.target.value)} required />
+                                        <textarea 
+                                            className="form-control" 
+                                            id="description" 
+                                            name="description" 
+                                            rows="4"
+                                            value={description} 
+                                            onChange={(e) => setDescription(e.target.value)} 
+                                            required 
+                                        />
                                         <p className="form-text text-danger">{validationMsg.description}</p>
                                     </div>
                                     {/* <div className="form-group w-50">
@@ -160,44 +178,77 @@ function UpdateProduct(props) {
                                     </div> */}
 
                                     <div className="form-group w-50">
-                                        {/* <label htmlFor="categories" className="mr-2">Chọn loại:</label> */}
-                                        <label htmlFor="categories" className="mr-2">Chọn nhà sản xuất:</label>
-                                        <select name="categories" id="categories" value={categoryChoose} onChange={(e) => setCategoryChoose(e.target.value)}>
-                                            <option >Chọn loại</option>
+                                        <label htmlFor="categories" className="mr-2">Chọn danh mục:</label>
+                                        <select 
+                                            name="categories" 
+                                            id="categories" 
+                                            className="form-control"
+                                            value={categoryChoose} 
+                                            onChange={(e) => setCategoryChoose(e.target.value)}
+                                        >
+                                            <option value="">Chọn danh mục</option>
                                             {
                                                 category && category.map((item, index) => (
-                                                    <option value={item._id} key={index} >{item.category}</option>
+                                                    <option value={item.id || item._id} key={index} >{item.category}</option>
                                                 ))
                                             }
-
                                         </select>
                                         <p className="form-text text-danger">{validationMsg.category}</p>
                                     </div>
 
-                                    {/* <div className="form-group w-50">
+                                    <div className="form-group w-50">
                                         <label htmlFor="gender" className="mr-2">Chọn giới tính:</label>
-                                        <select name="gender" id="gender" value={genderChoose} onChange={(e) => setGenderChoose(e.target.value)}>
+                                        <select 
+                                            name="gender" 
+                                            id="gender" 
+                                            className="form-control"
+                                            value={genderChoose} 
+                                            onChange={(e) => setGenderChoose(e.target.value)}
+                                        >
                                             {
                                                 gender && gender.map((item, index) => (
                                                     <option value={item} key={index}>{item}</option>
                                                 ))
                                             }
-
                                         </select>
-                                    </div> */}
-
-                                    <div className="form-group w-50">
-                                        <label>Hình Ảnh</label>
-                                        <input type="file" className="form-control-file" name="file" onChange={saveFile} />
                                     </div>
 
                                     <div className="form-group w-50">
-                                        <label>Hình Ảnh Cũ</label>
-                                        <img src={image} alt="" style={{ width: '70px' }} />
+                                        <label>Hình Ảnh Mới</label>
+                                        <input 
+                                            type="file" 
+                                            className="form-control-file" 
+                                            name="file" 
+                                            accept="image/*"
+                                            onChange={saveFile} 
+                                        />
+                                        {file && (
+                                            <div className="mt-2">
+                                                <p className="text-muted">Preview:</p>
+                                                <img 
+                                                    src={URL.createObjectURL(file)} 
+                                                    alt="Preview" 
+                                                    style={{ width: '150px', height: '150px', objectFit: 'cover', border: '1px solid #ddd', borderRadius: '4px' }} 
+                                                />
+                                            </div>
+                                        )}
                                     </div>
 
+                                    {image && (
+                                        <div className="form-group w-50">
+                                            <label>Hình Ảnh Hiện Tại</label>
+                                            <div className="mt-2">
+                                                <img 
+                                                    src={image} 
+                                                    alt="Current" 
+                                                    style={{ width: '150px', height: '150px', objectFit: 'cover', border: '1px solid #ddd', borderRadius: '4px' }} 
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
 
-                                    <button type="submit" className="btn btn-primary">Update Product</button>
+
+                                    <button type="submit" className="btn btn-primary">Cập Nhật Sản Phẩm</button>
                                 </form>
                             </div>
                         </div>

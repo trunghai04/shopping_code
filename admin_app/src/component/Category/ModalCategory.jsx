@@ -63,13 +63,13 @@ function ModalCategory({ id }) {
                                     return item.id_category && item.id_category.category !== id ?
                                         (
                                             <div>
-                                                <input type="checkbox" id={index} name={index} defaultChecked value={item._id} className="mr-3" />
+                                                <input type="checkbox" id={index} name={index} defaultChecked value={item.id || item._id} className="mr-3" />
                                                 <label for={index}>{item.name_product}</label>
                                             </div>
                                         ) :
                                         (
                                             <div>
-                                                <input type="checkbox" id={index} name={index} value={item._id} className="mr-3" />
+                                                <input type="checkbox" id={index} name={index} value={item.id || item._id} className="mr-3" />
                                                 <label for={index}>{item.name_product}</label>
                                             </div>
                                         )

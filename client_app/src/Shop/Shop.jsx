@@ -186,13 +186,13 @@ function Shop(props) {
                                     </div>
                                 </div>
                                 <div className="li-blog-sidebar pt-25">
-                                    <h4 className="li-blog-sidebar-title">All Product</h4>
+                                    <h4 className="li-blog-sidebar-title">Tất Cả Sản Phẩm</h4>
                                     <ul className="li-blog-archive">
-                                        <li><Link to="/shop/all" style={id === 'all' ? { cursor: 'pointer', color: '#fed700' } : { cursor: 'pointer' }}>All</Link></li>
+                                        <li><Link to="/shop/all" style={id === 'all' ? { cursor: 'pointer', color: '#fed700' } : { cursor: 'pointer' }}>Tất Cả</Link></li>
                                     </ul>
                                 </div>
                                 <div className="li-blog-sidebar pt-25">
-                                    <h4 className="li-blog-sidebar-title">Male</h4>
+                                    <h4 className="li-blog-sidebar-title">Nam</h4>
                                     <ul className="li-blog-archive">
                                         {
                                             male && male.map(value => (
@@ -204,7 +204,7 @@ function Shop(props) {
                                     </ul>
                                 </div>
                                 <div className="li-blog-sidebar">
-                                    <h4 className="li-blog-sidebar-title">Female</h4>
+                                    <h4 className="li-blog-sidebar-title">Nữ</h4>
                                     <ul className="li-blog-archive">
                                         {
                                             female && female.map(value => (
@@ -221,11 +221,11 @@ function Shop(props) {
                             <div className="shop-top-bar">
                                 <div className="product-select-box">
                                     <div className="product-short">
-                                        <p>Sort By:</p>
+                                        <p>Sắp Xếp Theo:</p>
                                         <select className="nice-select">
-                                            <option value="trending">Relevance</option>
-                                            <option value="rating">Price (Low &gt; High)</option>
-                                            <option value="rating">Price (High &gt; Low)</option>
+                                            <option value="trending">Liên Quan</option>
+                                            <option value="rating">Giá (Thấp &gt; Cao)</option>
+                                            <option value="rating">Giá (Cao &gt; Thấp)</option>
                                         </select>
                                     </div>
                                 </div>

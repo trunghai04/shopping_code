@@ -77,7 +77,7 @@ function Sale(props) {
                                             {
                                                 sale && sale.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td className="name">{value._id}</td>
+                                                        <td className="name">{value.id || value._id}</td>
                                                         <td className="name">{value.promotion}</td>
                                                         <td className="name">{value.describe}</td>
                                                         <td className="name">{value.start}</td>
@@ -85,7 +85,7 @@ function Sale(props) {
                                                         <td className="name">{value.status ? "Active" : "Disable"}</td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"/sale/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"/sale/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
                                                             </div>
                                                         </td>
                                                     </tr>

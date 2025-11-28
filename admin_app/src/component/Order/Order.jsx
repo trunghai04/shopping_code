@@ -91,10 +91,10 @@ function Order(props) {
                                             {
                                                 order && order.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td className="name">{value._id}</td>
-                                                        <td className="name">{value.id_note.fullname}</td>
-                                                        <td className="name">{value.id_user.email}</td>
-                                                        <td className="name">{value.id_note.phone}</td>
+                                                        <td className="name">{value.id || value._id}</td>
+                                                        <td className="name">{value.id_note?.fullname || value.fullname || 'N/A'}</td>
+                                                        <td className="name">{value.id_user?.email || value.email || 'N/A'}</td>
+                                                        <td className="name">{value.id_note?.phone || value.phone || 'N/A'}</td>
                                                         <td className="name">{value.address}</td>
                                                         <td>
                                                             {(() => {
@@ -111,7 +111,7 @@ function Order(props) {
                                                         <td className="name">{value.pay === true ? "Đã thanh toán" : "Chưa thanh toán"}</td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"/order/detail/" + value._id} className="btn btn-info mr-1">Detail</Link>
+                                                                <Link to={"/order/detail/" + (value.id || value._id)} className="btn btn-info mr-1">Detail</Link>
 
                                                             </div>
                                                         </td>

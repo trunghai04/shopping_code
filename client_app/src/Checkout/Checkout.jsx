@@ -345,8 +345,8 @@ function Checkout(props) {
                 <div className="container">
                     <div className="breadcrumb-content">
                         <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li className="active">Checkout</li>
+                            <li><a href="index.html">Trang Chủ</a></li>
+                            <li className="active">Thanh Toán</li>
                         </ul>
                     </div>
                 </div>
@@ -373,13 +373,13 @@ function Checkout(props) {
                                         </div>
                                         <div className="col-md-12">
                                             <div className="checkout-form-list">
-                                                <label>To <span className="required">*</span></label>
+                                                <label>Đến <span className="required">*</span></label>
                                                 <input type="text"
                                                     id="to_places"
-                                                    placeholder="Enter A Location"
+                                                    placeholder="Nhập địa chỉ"
                                                     value={information.address}
                                                     onChange={onChangeAddress} />
-                                                {error_address && <span style={{ color: 'red' }}>* Address is required</span>}
+                                                {error_address && <span style={{ color: 'red' }}>* Địa chỉ là bắt buộc</span>}
                                                 <input id="destination" type="text" name="destination" required="" type="hidden" />
                                             </div>
                                         </div>
@@ -400,15 +400,15 @@ function Checkout(props) {
                                         <div className="col-md-12">
                                             <div id="result" className="hide">
                                                 <div>
-                                                    <label htmlFor="Kilometers">Kilometers: </label>&nbsp;
+                                                    <label htmlFor="Kilometers">Khoảng Cách: </label>&nbsp;
                                                         <label id="in_kilo"></label>
                                                 </div>
                                                 <div>
-                                                    <label htmlFor="Duration">Duration: </label>&nbsp;
+                                                    <label htmlFor="Duration">Thời Gian: </label>&nbsp;
                                                         <label id="duration_text"></label>
                                                 </div>
                                                 <div>
-                                                    <label htmlFor="Price">Shipping Cost: </label>&nbsp;
+                                                    <label htmlFor="Price">Phí Vận Chuyển: </label>&nbsp;
                                                         <label id="price_shipping"></label>
                                                         &nbsp;<label>VNĐ</label>
                                                 </div>
@@ -416,13 +416,13 @@ function Checkout(props) {
                                         </div>
                                         <div className="col-md-12">
                                             <div className="order-button-payment">
-                                                <input value="CHECKING" type="submit" id="distance_form" />
+                                                <input value="KIỂM TRA" type="submit" id="distance_form" />
                                             </div>
                                         </div>
                                         <div className="col-md-12">
                                             <div className="d-flex justify-content-end">
                                                 <div className="order-button-payment">
-                                                    <input value="Next" onClick={handler_Next} id="distance_next" type="submit" style={{ padding: '.4rem 1.6rem' }} />
+                                                    <input value="Tiếp Theo" onClick={handler_Next} id="distance_next" type="submit" style={{ padding: '.4rem 1.6rem' }} />
                                                 </div>
                                             </div>
                                         </div>
@@ -441,47 +441,47 @@ function Checkout(props) {
                             <div className="col-lg-6 col-12 pb-5">
                                 <form onSubmit={handleSubmit(handler_Checkout)}>
                                     <div className="checkbox-form">
-                                        <h3>Billing Details</h3>
+                                        <h3>Thông Tin Thanh Toán</h3>
                                         <div className="row">
                                             <div className="col-md-12">
                                                 <div className="checkout-form-list">
-                                                    <label>Full Name <span className="required">*</span></label>
-                                                    <input placeholder="Enter Fullname" type="text" name="fullname"
+                                                    <label>Họ và Tên <span className="required">*</span></label>
+                                                    <input placeholder="Nhập họ và tên" type="text" name="fullname"
                                                         ref={register({ required: true })}
                                                         value={information.fullname}
                                                         onChange={onChangeFullname} />
-                                                    {errors.fullname && errors.fullname.type === "required" && <span style={{ color: 'red' }}>* Fullname is required</span>}
+                                                    {errors.fullname && errors.fullname.type === "required" && <span style={{ color: 'red' }}>* Họ và tên là bắt buộc</span>}
                                                 </div>
                                             </div>
                                             <div className="col-md-12">
                                                 <div className="checkout-form-list">
-                                                    <label>Phone Number <span className="required">*</span></label>
-                                                    <input placeholder="Enter Phone Number" type="text" name="phone"
+                                                    <label>Số Điện Thoại <span className="required">*</span></label>
+                                                    <input placeholder="Nhập số điện thoại" type="text" name="phone"
                                                         ref={register({ required: true })}
                                                         value={information.phone}
                                                         onChange={onChangePhone} />
-                                                    {errors.phone && errors.phone.type === "required" && <span style={{ color: 'red' }}>* Phone Number is required</span>}
+                                                    {errors.phone && errors.phone.type === "required" && <span style={{ color: 'red' }}>* Số điện thoại là bắt buộc</span>}
                                                 </div>
                                             </div>
                                             <div className="col-md-12">
                                                 <div className="checkout-form-list">
-                                                    <label>Address <span className="required">*</span></label>
-                                                    <input placeholder="Street address" type="text" name="address"
+                                                    <label>Địa Chỉ <span className="required">*</span></label>
+                                                    <input placeholder="Địa chỉ giao hàng" type="text" name="address"
                                                         ref={register({ required: true })}
                                                         value={information.address}
                                                         onChange={onChangeAddress}
                                                         disabled="true" />
-                                                    {errors.address && errors.address.type === "required" && <span style={{ color: 'red' }}>* Address is required</span>}
+                                                    {errors.address && errors.address.type === "required" && <span style={{ color: 'red' }}>* Địa chỉ là bắt buộc</span>}
                                                 </div>
                                             </div>
                                             <div className="col-md-12">
                                                 <div className="checkout-form-list">
                                                     <label>Email <span className="required">*</span></label>
-                                                    <input placeholder="Enter Email" type="email" name="email"
+                                                    <input placeholder="Nhập email" type="email" name="email"
                                                         ref={register({ required: true })}
                                                         value={information.email}
                                                         onChange={onChangeEmail} />
-                                                    {errors.email && errors.email.type === "required" && <span style={{ color: 'red' }}>* Email is required</span>}
+                                                    {errors.email && errors.email.type === "required" && <span style={{ color: 'red' }}>* Email là bắt buộc</span>}
                                                 </div>
                                             </div>
                                             <div className="col-md-12">
@@ -489,7 +489,7 @@ function Checkout(props) {
                                                     {
                                                         redirect && <Redirect to="/success" />
                                                     }
-                                                    <input value="Place order" type="submit" />
+                                                    <input value="Đặt Hàng" type="submit" />
                                                 </div>
                                             </div>
                                         </div>
@@ -498,13 +498,13 @@ function Checkout(props) {
                             </div>
                             <div className="col-lg-6 col-12">
                                 <div className="your-order">
-                                    <h3>Your order</h3>
+                                    <h3>Đơn Hàng Của Bạn</h3>
                                     <div className="your-order-table table-responsive">
                                         <table className="table">
                                             <thead>
                                                 <tr>
-                                                    <th className="cart-product-name">Product</th>
-                                                    <th className="cart-product-total">Total</th>
+                                                    <th className="cart-product-name">Sản Phẩm</th>
+                                                    <th className="cart-product-total">Tổng Tiền</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -519,15 +519,15 @@ function Checkout(props) {
                                             </tbody>
                                             <tfoot>
                                                 <tr className="cart-subtotal">
-                                                    <th>Shipping Cost</th>
+                                                    <th>Phí Vận Chuyển</th>
                                                     <td><span className="amount">{new Intl.NumberFormat('vi-VN',{style: 'decimal',decimal: 'VND'}).format(price) + ' VNĐ'}</span></td>
                                                 </tr>
                                                 <tr className="cart-subtotal">
-                                                    <th>Discount</th>
+                                                    <th>Giảm Giá</th>
                                                     <td><span className="amount">{new Intl.NumberFormat('vi-VN',{style: 'decimal',decimal: 'VND'}).format(discount) + ' VNĐ'}</span></td>
                                                 </tr>
                                                 <tr className="order-total">
-                                                    <th>Order Total</th>
+                                                    <th>Tổng Đơn Hàng</th>
                                                     <td><strong><span className="amount">{new Intl.NumberFormat('vi-VN',{style: 'decimal',decimal: 'VND'}).format(total_price) + ' VNĐ'}</span></strong></td>
                                                 </tr>
                                             </tfoot>

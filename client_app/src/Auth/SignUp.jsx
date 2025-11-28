@@ -165,8 +165,8 @@ function SignUp(props) {
                 <div className="container">
                     <div className="breadcrumb-content">
                         <ul>
-                            <li><Link to="/">Home</Link></li>
-                            <li className="active">Register</li>
+                            <li><Link to="/">Trang Chủ</Link></li>
+                            <li className="active">Đăng Ký</li>
                         </ul>
                     </div>
                 </div>
@@ -177,56 +177,56 @@ function SignUp(props) {
                         <div className="col-sm-12 col-md-12 col-lg-6 col-xs-12 mr_signin">
                             <form action="#">
                                 <div className="login-form">
-                                    <h4 className="login-title">Register</h4>
+                                    <h4 className="login-title">Đăng Ký</h4>
                                     <div className="row">
                                         <div className="col-md-12 mb-20">
                                             <label>Email *</label>
                                             <input className="mb-0" type="text" placeholder="Email" value={email} onChange={(e) => set_email(e.target.value)} />
                                             {
-                                                errorEmail && <span style={{ color: 'red' }}>* Email is required!</span>
+                                                errorEmail && <span style={{ color: 'red' }}>* Email là bắt buộc!</span>
                                             }  
                                         </div>
                                         <div className="col-md-12 mb-20">
-                                            <label>Full Name *</label>
-                                            <input className="mb-0" type="text" placeholder="First Name" value={fullname} onChange={(e) => set_fullname(e.target.value)} />
+                                            <label>Họ và Tên *</label>
+                                            <input className="mb-0" type="text" placeholder="Họ và tên" value={fullname} onChange={(e) => set_fullname(e.target.value)} />
                                             {
-                                                errorFullname && <span style={{ color: 'red' }}>* Fullname is required!</span>
+                                                errorFullname && <span style={{ color: 'red' }}>* Họ và tên là bắt buộc!</span>
                                             }  
                                         </div>
                                         <div className="col-md-12 mb-20">
-                                            <label>Username *</label>
-                                            <input className="mb-0" type="text" placeholder="Username" value={username} onChange={(e) => set_username(e.target.value)} />
+                                            <label>Tên Đăng Nhập *</label>
+                                            <input className="mb-0" type="text" placeholder="Tên đăng nhập" value={username} onChange={(e) => set_username(e.target.value)} />
                                             {
-                                                errorUsername && <span style={{ color: 'red' }}>* Username is required!</span>
+                                                errorUsername && <span style={{ color: 'red' }}>* Tên đăng nhập là bắt buộc!</span>
                                             }
                                             {
-                                                username_exist && <span style={{ color: 'red' }}>* Username is Existed!</span>
-                                            }
-                                        </div>
-                                        <div className="col-md-6 mb-20">
-                                            <label>Password *</label>
-                                            <input className="mb-0" type="password" placeholder="Password" value={password} onChange={(e) => set_password(e.target.value)} />
-                                            {
-                                                errorPassword && <span style={{ color: 'red' }}>* Password is required!</span>
+                                                username_exist && <span style={{ color: 'red' }}>* Tên đăng nhập đã tồn tại!</span>
                                             }
                                         </div>
                                         <div className="col-md-6 mb-20">
-                                            <label>Confirm Password *</label>
-                                            <input className="mb-0" type="password" placeholder="Confirm Password" value={confirm} onChange={(e) => set_confirm(e.target.value)} />
+                                            <label>Mật Khẩu *</label>
+                                            <input className="mb-0" type="password" placeholder="Mật khẩu" value={password} onChange={(e) => set_password(e.target.value)} />
                                             {
-                                                errorConfirm && <span style={{ color: 'red' }}>* Confirm Password is required!</span>
+                                                errorPassword && <span style={{ color: 'red' }}>* Mật khẩu là bắt buộc!</span>
+                                            }
+                                        </div>
+                                        <div className="col-md-6 mb-20">
+                                            <label>Xác Nhận Mật Khẩu *</label>
+                                            <input className="mb-0" type="password" placeholder="Xác nhận mật khẩu" value={confirm} onChange={(e) => set_confirm(e.target.value)} />
+                                            {
+                                                errorConfirm && <span style={{ color: 'red' }}>* Xác nhận mật khẩu là bắt buộc!</span>
                                             }
                                             {
-                                                errorCheckPass && <span style={{ color: 'red' }}>* Checking Again Confirm Password!</span>
+                                                errorCheckPass && <span style={{ color: 'red' }}>* Mật khẩu xác nhận không khớp!</span>
                                             }
                                         </div>
                                         <div className="col-md-12 mb-20">
                                             <div className="d-flex justify-content-end">
-                                                <Link to="/signin">Do You Want To Login?</Link>
+                                                <Link to="/signin">Bạn đã có tài khoản? Đăng nhập</Link>
                                             </div>
                                         </div>
                                         <div className="col-12">
-                                            <button className="register-button mt-0" style={{ cursor: 'pointer' }} onClick={handler_signup}>Register</button>
+                                            <button className="register-button mt-0" style={{ cursor: 'pointer' }} onClick={handler_signup}>Đăng Ký</button>
                                         </div>
                                     </div>
                                 </div>

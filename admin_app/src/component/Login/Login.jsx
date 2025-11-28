@@ -49,7 +49,7 @@ function Login(props) {
             }
             else if (response.user.id_permission.permission === "Admin") {
                 addLocal(response.jwt, response.user)
-                history.push('/user')
+                history.push('/dashboard')
             } else {
                 setValidationMsg({ api: "Bạn không có quyền truy cập" })
             }
@@ -61,7 +61,7 @@ function Login(props) {
     if (jwt && user && user.id_permission.permission === "Nhân Viên") {
         return <Redirect to="/customer" />
     } else if (jwt && user && user.id_permission.permission === "Admin") {
-        return <Redirect to="/user" />
+        return <Redirect to="/dashboard" />
     }
 
     return (
@@ -74,7 +74,7 @@ function Login(props) {
                         <div className="text-center">
                             <img src="../assets/images/big/icon.png" alt="wrapkit" />
                         </div>
-                        <h2 className="mt-3 text-center">Sign In</h2>
+                        <h2 className="mt-3 text-center">Đăng Nhập</h2>
 
                         {
                             <p className="form-text text-danger">{validationMsg.api}</p>
@@ -84,19 +84,19 @@ function Login(props) {
                                 <div className="col-lg-12">
                                     <div className="form-group">
                                         <label className="text-dark" htmlFor="uname">Email</label>
-                                        <input className="form-control" name="email" type="text" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                                        <input className="form-control" name="email" type="text" placeholder="Nhập email của bạn" value={email} onChange={(e) => setEmail(e.target.value)} />
                                         <p className="form-text text-danger">{validationMsg.email}</p>
                                     </div>
                                 </div>
                                 <div className="col-lg-12">
                                     <div className="form-group">
-                                        <label className="text-dark" htmlFor="pwd">Password</label>
-                                        <input className="form-control" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" />
+                                        <label className="text-dark" htmlFor="pwd">Mật Khẩu</label>
+                                        <input className="form-control" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Nhập mật khẩu của bạn" />
                                         <p className="form-text text-danger">{validationMsg.password}</p>
                                     </div>
                                 </div>
                                 <div className="col-lg-12 text-center">
-                                    <button type="submit" className="btn btn-block btn-dark">Sign In</button>
+                                    <button type="submit" className="btn btn-block btn-dark">Đăng Nhập</button>
                                 </div>
                             </div>
                         </form>

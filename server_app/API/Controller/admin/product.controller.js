@@ -5,26 +5,28 @@ module.exports.index = async (req, res) => {
     const keyWordSearch = req.query.search;
 
     const perPage = parseInt(req.query.limit) || 8;
-    const totalPage = Math.ceil(await Product.countDocuments() / perPage);
+    const countResult = await Product.count();
+    const totalPage = Math.ceil(countResult / perPage);
 
     let start = (page - 1) * perPage;
     let end = page * perPage;
 
-    const products = await Product.find().populate('id_category');
-
+    const products = await Product.findAll();
+    const productsWithCategory = await Promise.all(products.map(async (p) => {
+        const withCat = await Product.findByIdWithCategory(p.id);
+        return withCat || p;
+    }));
 
     if (!keyWordSearch) {
         res.json({
-            products: products.slice(start, end),
+            products: productsWithCategory.slice(start, end),
             totalPage: totalPage
         })
-
     } else {
-        var newData = products.filter(value => {
-            return value.name_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.price_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.id.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
-            // value.id_category.category.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
+        var newData = productsWithCategory.filter(value => {
+            return value.name_product && value.name_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.price_product && value.price_product.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.id.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
         })
 
         res.json({
@@ -35,111 +37,82 @@ module.exports.index = async (req, res) => {
 }
 
 module.exports.create = async (req, res) => {
-    const product = await Product.find();
+    const products = await Product.findAll();
 
-    const productFilter = product.filter((c) => {
-        return c.name_product.toUpperCase() === req.body.name.toUpperCase().trim()
+    const productFilter = products.filter((c) => {
+        return c.name_product && c.name_product.toUpperCase() === req.body.name.toUpperCase().trim()
     });
 
     if (productFilter.length > 0) {
         res.json({ msg: 'Sản phẩm đã tồn tại' })
     } else {
-        var newProduct = new Product()
-        req.body.name = req.body.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
-        newProduct.name_product = req.body.name
-        newProduct.price_product = req.body.price
-        newProduct.id_category = req.body.category
-        // newProduct.number = req.body.number
-        newProduct.describe = req.body.description
-        newProduct.gender = req.body.gender
+        const name = req.body.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
+        
+        const newProductData = {
+            name_product: name,
+            price_product: req.body.price,
+            id_category: req.body.category,
+            description: req.body.description,
+            gender: req.body.gender,
+            image: 'http://localhost:8000/img/nophoto.jpg'
+        }
 
         if (req.files) {
             var fileImage = req.files.file;
-
             var fileName = fileImage.name
-
             var fileProduct = "/img/" + fileName
-
-            newProduct.image = "http://localhost:8000" + fileProduct
-
+            newProductData.image = "http://localhost:8000" + fileProduct
             fileImage.mv('./public/img/' + fileName)
         }
-        else newProduct.image = 'http://localhost:8000/img/nophoto.jpg'
 
-        newProduct.save();
+        await Product.create(newProductData);
         res.json({ msg: "Bạn đã thêm thành công" })
     }
 }
 
 module.exports.delete = async (req, res) => {
     const id = req.query.id;
-
-    await Product.deleteOne({ _id: id }, (err) => {
-        if (err) {
-            res.json({ msg: err })
-            return;
-        }
-        res.json({ msg: "Thanh Cong" })
-    })
-    
+    await Product.delete(id);
+    res.json({ msg: "Thanh Cong" })
 }
 
 module.exports.details = async (req, res) => {
-    const product = await Product.findOne({ _id: req.params.id });
-
+    const product = await Product.findByIdWithCategory(req.params.id);
+    if (!product) {
+        return res.status(404).json({ msg: 'Sản phẩm không tồn tại' });
+    }
     res.json(product)
 }
 
 module.exports.update = async (req, res) => {
-    const product = await Product.find();
+    const products = await Product.findAll();
 
-    const productFilter = product.filter((c) => {
-        return c.name_product.toUpperCase() === req.body.name.toUpperCase().trim() && c.id !== req.body.id
+    const productFilter = products.filter((c) => {
+        return c.name_product && c.name_product.toUpperCase() === req.body.name.toUpperCase().trim() && c.id != req.body.id
     });
 
     if (productFilter.length > 0) {
         res.json({ msg: 'Sản phẩm đã tồn tại' })
     } else {
-        req.body.name = req.body.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
+        const name = req.body.name.toLowerCase().replace(/^.|\s\S/g, a => { return a.toUpperCase() })
 
+        const updateData = {
+            name_product: name,
+            price_product: req.body.price,
+            id_category: req.body.category,
+            description: req.body.description,
+            gender: req.body.gender
+        }
 
         if (req.files) {
             var fileImage = req.files.file;
-
             var fileName = fileImage.name
-
-
             var fileProduct = "/img/" + fileName
-
-            await Product.updateOne({ _id: req.body.id }, {
-                name_product: req.body.name,
-                price_product: req.body.price,
-                id_category: req.body.category,
-                // number: req.body.number,
-                describe: req.body.description,
-                gender: req.body.gender,
-                image: fileProduct
-            }, function (err, res) {
-                if (err) return res.json({ msg: err });
-            });
-            res.json({ msg: "Bạn đã update thành công" })
-
+            updateData.image = "http://localhost:8000" + fileProduct
             fileImage.mv('./public/img/' + fileName)
         }
-        else {
-            await Product.updateOne({ _id: req.body.id }, {
-                name_product: req.body.name,
-                price_product: req.body.price,
-                id_category: req.body.category,
-                // number: req.body.number,
-                describe: req.body.description,
-                gender: req.body.gender
-            }, function (err, res) {
-                if (err) return res.json({ msg: err });
-            });
-            res.json({ msg: "Bạn đã update thành công" })
-        }
 
-
+        await Product.update(req.body.id, updateData);
+        res.json({ msg: "Bạn đã update thành công" })
     }
 }

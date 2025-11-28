@@ -95,17 +95,17 @@ function Product() {
                                             {
                                                 products && products.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td className="name">{value._id}</td>
+                                                        <td className="name">{value.id || value._id}</td>
                                                         <td className="name">{value.name_product}</td>
                                                         <td>{new Intl.NumberFormat('vi-VN',{style: 'decimal',decimal: 'VND'}).format(value.price_product)+ ' VNĐ'}</td>
                                                         <td><img src={value.image} alt="" style={{ width: '70px' }} /></td>
                                                         <td className="name" style={{ width: '40px' }}>{value.describe}</td>
-                                                        <td>{value.id_category ? value.id_category.category : ""}</td>
+                                                        <td>{value.id_category ? (value.id_category.category || value.id_category) : ""}</td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"/product/update/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"/product/update/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
 
-                                                                <button type="button" style={{ cursor: 'pointer', color: 'white' }} onClick={() => handleDelete(value._id)} className="btn btn-danger" >Delete</button>
+                                                                <button type="button" style={{ cursor: 'pointer', color: 'white' }} onClick={() => handleDelete(value.id || value._id)} className="btn btn-danger" >Delete</button>
                                                             </div>
                                                         </td>
                                                     </tr>

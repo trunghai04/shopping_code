@@ -25,7 +25,14 @@ function UpdateUser(props) {
             setEmail(rs.email)
             setUserName(rs.username)
             setName(rs.fullname)
-            setPermissionChoose(rs.id_permission)
+            // Xử lý id_permission: có thể là object {id, permission} hoặc number
+            if (rs.id_permission) {
+                if (typeof rs.id_permission === 'object' && rs.id_permission.id) {
+                    setPermissionChoose(rs.id_permission.id.toString())
+                } else {
+                    setPermissionChoose(rs.id_permission.toString())
+                }
+            }
             setPermission(ps)
         }
         fetchAllData()
@@ -83,7 +90,7 @@ function UpdateUser(props) {
                     <div className="col-12">
                         <div className="card">
                             <div className="card-body">
-                                <h4 className="card-title">Update User</h4>
+                                <h4 className="card-title">Cập Nhật Người Dùng</h4>
                                 {
                                     validationMsg.api === "Bạn đã update thành công" ?
                                         (
@@ -130,7 +137,7 @@ function UpdateUser(props) {
                                             <option>Chọn quyền</option>
                                             {
                                                 permission && permission.map((item, index) => (
-                                                    <option value={item._id} key={index} >{item.permission}</option>
+                                                    <option value={item.id || item._id} key={index} >{item.permission}</option>
                                                 ))
                                             }
                                         </select>

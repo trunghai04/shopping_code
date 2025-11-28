@@ -46,7 +46,7 @@ function User(props) {
     }
 
     const handleDelete = async (value) => {
-        const query = '?' + queryString.stringify({ id: value._id })
+        const query = '?' + queryString.stringify({ id: value.id || value._id })
 
         const response = await userAPI.delete(query)
 
@@ -88,13 +88,13 @@ function User(props) {
                                             {
                                                 users && users.map((value, index) => (
                                                     <tr key={index}>
-                                                        <td>{value._id}</td>
+                                                        <td>{value.id || value._id}</td>
                                                         <td>{value.fullname}</td>
                                                         <td>{value.email}</td>
-                                                        <td>{value.id_permission.permission}</td>
+                                                        <td>{value.id_permission?.permission || value.permission || 'N/A'}</td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"user/update/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"user/update/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
 
                                                                 <button type="button" style={{ cursor: 'pointer', color: 'white' }} onClick={() => handleDelete(value)} className="btn btn-danger" >Delete</button>
                                                             </div>

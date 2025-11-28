@@ -16,10 +16,12 @@ module.exports.index = async (req, res) => {
 
     let orders
     if (status) {
-        orders = await (await Order.find({ status: status }).populate('id_user').populate('id_payment').populate('id_note')).reverse();
+        orders = await Order.findAllWithDetails({ status: status });
     } else {
-        orders = await (await Order.find().populate('id_user').populate('id_note').populate('id_payment')).reverse();
+        orders = await Order.findAllWithDetails();
     }
+
+    orders.reverse();
 
     const totalPage = Math.ceil(orders.length / perPage);
 
@@ -32,8 +34,6 @@ module.exports.index = async (req, res) => {
         totalPage: totalPage,
         totalMoney: money
     })
-
-   
 }
 
 module.exports.detailOrder = async (req, res) => {
@@ -45,7 +45,7 @@ module.exports.detailOrder = async (req, res) => {
     let start = (page - 1) * perPage;
     let end = page * perPage;
 
-    const details = await Detail_History.find({ id_order: req.params.id }).populate('id_order').populate('id_product');
+    const details = await Detail_History.findByOrderId(req.params.id);
 
     const totalPage = Math.ceil(details.length / perPage);
 
@@ -56,10 +56,10 @@ module.exports.detailOrder = async (req, res) => {
         })
     } else {
         var newData = details.filter(value => {
-            return value.name_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.price_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.count.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
-                value.size.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
+            return value.name_product && value.name_product.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.price_product && value.price_product.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.count && value.count.toString().toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1 ||
+                value.size && value.size.toUpperCase().indexOf(keyWordSearch.toUpperCase()) !== -1
         })
 
         res.json({
@@ -70,43 +70,31 @@ module.exports.detailOrder = async (req, res) => {
 }
 
 module.exports.details = async (req, res) => {
-    const order = await Order.findOne({ _id: req.params.id }).populate('id_user').populate('id_payment').populate('id_note');
-
+    const order = await Order.findByIdWithDetails(req.params.id);
     res.json(order)
-
 }
 
 module.exports.confirmOrder = async (req, res) => {
-    await Order.updateOne({ _id: req.query.id }, { status: "2" }, function (err, res) {
-        if (err) return res.json({ msg: err });
-    });
+    await Order.updateStatus(req.query.id, "2");
     res.json({ msg: "Thanh Cong" })
 }
 
 module.exports.delivery = async (req, res) => {
-    await Order.updateOne({ _id: req.query.id }, { status: "3" }, function (err, res) {
-        if (err) return res.json({ msg: err });
-    });
+    await Order.updateStatus(req.query.id, "3");
     res.json({ msg: "Thanh Cong" })
 }
 
 module.exports.confirmDelivery = async (req, res) => {
-    await Order.updateOne({ _id: req.query.id }, { status: "4", pay: true }, function (err, res) {
-        if (err) return res.json({ msg: err });
-    });
+    await Order.update(req.query.id, { status: "4", pay: true });
     res.json({ msg: "Thanh Cong" })
 }
 
 module.exports.cancelOrder = async (req, res) => {
-    await Order.updateOne({ _id: req.query.id }, { status: "5" }, function (err, res) {
-        if (err) return res.json({ msg: err });
-    });
+    await Order.updateStatus(req.query.id, "5");
     res.json({ msg: "Thanh Cong" })
 }
 
-
 module.exports.completeOrder = async (req, res) => {
-
     let page = parseInt(req.query.page) || 1;
     let money = 0;
 
@@ -117,10 +105,10 @@ module.exports.completeOrder = async (req, res) => {
     let start = (page - 1) * perPage;
     let end = page * perPage;
 
-    const orders = await (await Order.find({ status: '4' }).populate('id_user').populate('id_payment').populate('id_note')).reverse();
+    const orders = await Order.findAllWithDetails({ status: '4' });
+    orders.reverse();
 
     if(!getDate){
-
         const totalPage = Math.ceil(orders.length / perPage);
 
         orders.map((value) => {
@@ -132,11 +120,9 @@ module.exports.completeOrder = async (req, res) => {
             totalPage: totalPage,
             totalMoney: money
         })
-
     }else{
-
         const newOrder = orders.filter(value => {
-            return value.create_time.toString().indexOf(getDate.toString()) !== -1
+            return value.create_time && value.create_time.toString().indexOf(getDate.toString()) !== -1
         })
 
         const totalPage = Math.ceil(newOrder.length / perPage);
@@ -150,7 +136,5 @@ module.exports.completeOrder = async (req, res) => {
             totalPage: totalPage,
             totalMoney: money
         })
-
     }
-
 }

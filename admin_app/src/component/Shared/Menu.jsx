@@ -10,55 +10,78 @@ function Menu() {
 
     const [menu, setMenu] = useState([
         {
+            item: "Dashboard",
+            label: "Dashboard",
+            permission: "Admin"
+        },
+        {
             item: "Customer",
+            label: "Khách Hàng",
             permission: "Nhân Viên"
         },
         {
             item: "Coupon",
+            label: "Mã Giảm Giá",
             permission: "Nhân Viên"
         },
         {
             item: "Product",
+            label: "Sản Phẩm",
             permission: "Nhân Viên"
         },
         {
             item: "Sale",
+            label: "Khuyến Mãi",
             permission: "Nhân Viên"
         },
         {
             item: "Category",
+            label: "Danh Mục",
             permission: "Nhân Viên"
         },
         {
             item: "Order",
+            label: "Đơn Hàng",
             permission: "Nhân Viên"
         },
         {
             item: "ConfirmOrder",
+            label: "Xác Nhận Đơn",
             permission: "Nhân Viên"
         },
         {
             item: "Delivery",
+            label: "Giao Hàng",
             permission: "Nhân Viên"
         },
         {
             item: "ConfirmDelivery",
+            label: "Xác Nhận Giao",
             permission: "Nhân Viên"
         },
         {
             item: "CompletedOrder",
+            label: "Hoàn Thành",
             permission: "Nhân Viên"
         },
         {
             item: "CancelOrder",
+            label: "Hủy Đơn",
             permission: "Nhân Viên"
         },
         {
             item: "User",
+            label: "Người Dùng",
             permission: "Admin"
         },
         {
             item: "Permission",
+            label: "Quyền",
+            permission: "Admin"
+        },
+        {
+            item: "Settings",
+            label: "Cài Đặt",
             permission: "Admin"
         }
         // "Category", ,
@@ -84,12 +107,12 @@ function Menu() {
 
                                         <li className="list-divider"></li>
 
-                                        <li className="nav-small-cap"><span className="hide-menu">Components</span></li>
+                                        <li className="nav-small-cap"><span className="hide-menu">Quản Lý</span></li>
 
 
                                         <li className="sidebar-item"> <a className="sidebar-link has-arrow" href="#"
                                             aria-expanded="false"><i data-feather="grid" className="feather-icon"></i><span
-                                                className="hide-menu">Tables </span></a>
+                                                className="hide-menu">Danh Mục </span></a>
                                             <ul aria-expanded="false" className="collapse  first-level base-level-line">
                                                 {
                                                     menu && menu.map((item, index) => (
@@ -99,7 +122,7 @@ function Menu() {
                                                                     item.permission === user.id_permission.permission ?
                                                                         (
                                                                             <NavLink to={"/" + item.item.toLowerCase()} className="sidebar-link">
-                                                                                {item.item}
+                                                                                {item.label || item.item}
                                                                             </NavLink>
                                                                         ) :
                                                                         (

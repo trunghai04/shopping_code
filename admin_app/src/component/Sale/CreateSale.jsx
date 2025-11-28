@@ -66,7 +66,7 @@ function CreateSale(props) {
                     <div className="col-12">
                         <div className="card">
                             <div className="card-body">
-                                <h4 className="card-title">Create Product</h4>
+                                <h4 className="card-title">Tạo Khuyến Mãi</h4>
                                 {
                                     showMessage === "Bạn đã thêm thành công" ?
                                         (
@@ -108,13 +108,13 @@ function CreateSale(props) {
                                         <select className="form-control" value={selectProduct} onChange={(e) => setSelectProduct(e.target.value)}>
                                             {
                                                 product && product.map(value => (
-                                                    <option value={value._id} key={value._id}>{value.name_product}</option>
+                                                    <option value={value.id || value._id} key={value.id || value._id}>{value.name_product}</option>
                                                 ))
                                             }
                                         </select>
                                     </div>
 
-                                    <button type="submit" className="btn btn-primary">Create Sale</button>
+                                    <button type="submit" className="btn btn-primary">Tạo Khuyến Mãi</button>
                                 </form>
                             </div>
                         </div>

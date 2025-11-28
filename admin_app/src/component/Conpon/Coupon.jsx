@@ -84,17 +84,17 @@ function Coupon(props) {
                                         <tbody>
                                             {
                                                 coupons && coupons.map(value => (
-                                                    <tr key={value._id}>
-                                                        <td>{value._id}</td>
+                                                    <tr key={value.id || value._id}>
+                                                        <td>{value.id || value._id}</td>
                                                         <td>{value.code}</td>
                                                         <td>{value.count}</td>
                                                         <td>{value.promotion}</td>
                                                         <td>{value.describe}</td>
                                                         <td>
                                                             <div className="d-flex">
-                                                                <Link to={"/coupon/" + value._id} className="btn btn-success mr-1">Update</Link>
+                                                                <Link to={"/coupon/" + (value.id || value._id)} className="btn btn-success mr-1">Update</Link>
 
-                                                                <button type="button" style={{ cursor: 'pointer', color: 'white' }} onClick={() => handleDelete(value._id)} className="btn btn-danger" >Delete</button>
+                                                                <button type="button" style={{ cursor: 'pointer', color: 'white' }} onClick={() => handleDelete(value.id || value._id)} className="btn btn-danger" >Delete</button>
                                                             </div>
                                                         </td>
                                                     </tr>

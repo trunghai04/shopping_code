@@ -50,6 +50,8 @@ import UpdateCoupon from './component/Conpon/UpdateCoupon';
 import Sale from './component/Sale/Sale';
 import CreateSale from './component/Sale/CreateSale';
 import UpdateSale from './component/Sale/UpdateSale';
+import Dashboard from './component/Dashboard/Dashboard';
+import Settings from './component/Settings/Settings';
 
 function App() {
   return (
@@ -63,6 +65,8 @@ function App() {
 
           <Switch>
             <Route exact path='/' component={Login} />
+            <Route exact path='/dashboard' component={Dashboard} />
+            <Route exact path='/settings' component={Settings} />
 
             <Route exact path='/customer' component={UserCus} />
             <Route path='/customer/create' component={CreateUserCus} />

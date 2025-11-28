@@ -53,7 +53,7 @@ function UpdatePermission(props) {
                     <div className="col-12">
                         <div className="card">
                             <div className="card-body">
-                                <h4 className="card-title">Update Permission</h4>
+                                <h4 className="card-title">Cập Nhật Quyền</h4>
                                 {
                                     validationMsg.api === "Bạn đã update thành công" ?
                                         (

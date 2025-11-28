@@ -28,21 +28,43 @@ function Profile(props) {
     useEffect(() => {
 
         const fetchData = async () => {
+            try {
+                const userId = sessionStorage.getItem('id_user')
+                
+                if (!userId) {
+                    console.error('Không tìm thấy id_user trong sessionStorage')
+                    alert('Vui lòng đăng nhập lại!')
+                    window.location.href = '/signin'
+                    return
+                }
 
-            const response = await User.Get_User(sessionStorage.getItem('id_user'))
+                console.log('Fetching user with ID:', userId)
+                const response = await User.Get_User(userId)
+                
+                console.log('User data from API:', response)
 
-            set_user(response)
-
-            set_name(response.fullname)
-
-            set_username(response.username)
-
-            set_email(response.email)
-
-            set_password(response.password)
-            set_new_password(response.password)
-            set_compare_password(response.password)
-
+                if (response) {
+                    // axiosClient interceptor đã unwrap response.data rồi
+                    set_user(response)
+                    set_name(response.fullname || '')
+                    set_username(response.username || '')
+                    set_email(response.email || '')
+                    set_password(response.password || '')
+                    set_new_password(response.password || '')
+                    set_compare_password(response.password || '')
+                } else {
+                    console.error('Response rỗng hoặc không hợp lệ')
+                    alert('Không tìm thấy thông tin user!')
+                }
+            } catch (error) {
+                console.error('Lỗi khi lấy thông tin user:', error)
+                if (error.response) {
+                    console.error('Error response:', error.response.data)
+                    if (error.response.status === 404) {
+                        alert('Không tìm thấy thông tin user!')
+                    }
+                }
+            }
         }
 
         fetchData()
